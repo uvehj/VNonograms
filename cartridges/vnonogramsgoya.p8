@@ -230,8 +230,10 @@ function _update60()
     end
     if(state == 0 and menustate ~=1) then
         menuitem(3, "restart painting", delete_current_progress)
+        menuitem(4, "reset all", delete_progress)
     else
         menuitem(3, "", nothing)
+        menuitem(4, "", nothing)
     end
     
     if state == 1 then
