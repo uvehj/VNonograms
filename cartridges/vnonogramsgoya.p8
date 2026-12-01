@@ -177,7 +177,7 @@ function draw_all_puzzles(image_id, start_x, draw_selected_puzzle)
         current_y += row[1].height
     end
     if (draw_selected_puzzle==true and selected~={0,0,0,0}) then
-        if (last_beaten[image_id]<puzzles_per_image[image_id]) rect(selected[1]-1,selected[2]-1,selected[3]+1,selected[4]+1, 8)
+        if (last_beaten[image_id]<puzzles_per_image[image_id]) rectfill(selected[1],selected[2],selected[3],selected[4], 8)
     else
         draw_title_card(image_id, start_x)
     end
