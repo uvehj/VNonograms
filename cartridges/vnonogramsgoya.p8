@@ -135,8 +135,8 @@ function draw_all_puzzles(image_id, start_x, draw_selected_puzzle)
     rect(start_x+1, 125, start_x+3, 127)
     rect(start_x+124, 125, start_x+126, 127)
     
-    if(image_id>1) print(chr(22), start_x, 60)
-    if(image_id<#images) print(chr(23), start_x+125, 60)
+    if(draw_selected_puzzle==false and image_id>1) print(chr(22), start_x, 60)
+    if(draw_selected_puzzle==false and image_id<#images) print(chr(23), start_x+125, 60)
     color()
 
     selected ={0,0,0,0}
