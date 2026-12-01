@@ -37,8 +37,9 @@ function _init()
     end
     menuitem(1, "back to menu", back_to_menu)
     menuitem(2, " ", nothing )
-    menuitem(3, "delete progress", delete_progress)
-    menuitem(4, " ", nothing )
+    menuitem(3, "restart painting", delete_current_progress)
+    menuitem(4, "reset all", delete_progress)
+    menuitem(5, " ", nothing )
 end
 
 function nothing()
@@ -47,6 +48,13 @@ end
 function back_to_menu()
     band.objective= band.defaults[menustate]
     state = 0
+end
+
+function delete_current_progress()
+    if(state==0 and menustate~=1) then
+        last_beaten[currentimage]=0
+        dset(currentimage,0)
+    end
 end
 
 function delete_progress()
@@ -220,6 +228,12 @@ function _update60()
         menucamera.position = 0
         menucamera.objective = 0
     end
+    if(state == 0 and menustate ~=1) then
+        menuitem(3, "restart painting", delete_current_progress)
+    else
+        menuitem(3, "", nothing)
+    end
+    
     if state == 1 then
         update_buttons_game()
         cooldown = max(0, cooldown - (1/60))
